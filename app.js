@@ -134,7 +134,7 @@
   const sectionNames = { stage: 'Stage', record: 'Record', stagewear: 'Stagewear', notes: 'Liner notes', end: 'Encore' };
   let currentSection = '';
   function setNow(id) {
-    if (id === currentSection || !pillNow) return;
+    if (id === currentSection) return;
     const first = currentSection === '';
     currentSection = id;
     const label = sectionNames[id] || '';
@@ -142,6 +142,7 @@
       const active = a.dataset.section === id || (id === 'end' && a.dataset.section === 'stage');
       if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
+    if (!pillNow) return;
     if (hasGsap && !reduce && !first) {
       gsap.killTweensOf(pillNow);
       gsap.timeline()
@@ -484,8 +485,8 @@
   function cursorRelease() { cursorLocked = true; root.classList.remove('has-cursor'); }
   if (hasGsap && fine && !reduce && cursor) {
     let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, shown = false;
-    const dot = $('.cursor-dot', cursor), ring = $('.cursor-ring', cursor);
-    const setDot = gsap.quickSetter(dot, 'css'), setRing = gsap.quickSetter(ring, 'css');
+    const dot = $('.cursor-dot', cursor);
+    const setDot = gsap.quickSetter(dot, 'css'), setLabel = gsap.quickSetter(cursorLabel, 'css');
     window.addEventListener('pointermove', e => {
       x = e.clientX; y = e.clientY;
       if (root.classList.contains('dialog-open')) return;
@@ -499,7 +500,7 @@
     gsap.ticker.add(() => {
       if (cursorLocked) return;
       rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
-      setDot({ x, y }); setRing({ x: rx, y: ry });
+      setDot({ x, y }); setLabel({ x: rx, y: ry });
     });
     document.addEventListener('pointerover', e => {
       const labelled = e.target.closest('[data-cursor]');
