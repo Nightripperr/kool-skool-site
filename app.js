@@ -10,7 +10,7 @@
   const TRACKS = {
     girl: { id: 'vNKbYl4hFVw', title: 'My Girl', note: 'Single, 1990' },
     love: { id: '3DAnB2kenC4', title: 'You Can’t Buy My Love', note: 'Single, 1990' },
-    album: { id: 'FAB_eYTcP0Q', title: 'Kool Skool', note: 'The full album, 1990' }
+    album: { id: 'FAB_eYTcP0Q', title: 'The 1990 album', note: '11 tracks, 50 minutes' }
   };
   const DETAILS = {
     sweats: [
@@ -234,7 +234,7 @@
     }
   }
   function showNote(text) {
-    ampNote.textContent = text || 'The video player runs on the live site. Open the song on YouTube.';
+    ampNote.textContent = text || 'The player runs on the live site. Open the song on YouTube.';
     ampNote.hidden = false;
     ampKicker.textContent = 'Open on YouTube';
   }
@@ -291,7 +291,7 @@
           if (e.data === S.ENDED && current !== 'album') play(current === 'girl' ? 'love' : 'girl');
           if (e.data === S.PLAYING) ampNote.hidden = true;
         },
-        onError: () => showNote('This video can’t play here. Open it on YouTube.')
+        onError: () => showNote('This song can’t play here. Open it on YouTube.')
       }
     });
   }

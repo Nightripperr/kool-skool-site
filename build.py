@@ -27,7 +27,7 @@ start = body.index('<div class="notes-body" id="notes-body">')
 end = body.index("</div>", start)
 body = body[:start] + wrap_words(body[start:end]) + body[end:]
 
-DESC = "Kool Skool, the St. Louis band Jesse Johnson took to Capitol Records in 1990. Watch My Girl, play the record, and walk the stagewear collection."
+DESC = "Kool Skool, the St. Louis band Jesse Johnson took to Capitol Records in 1990. Play My Girl, spin the record, and walk the stagewear collection."
 
 site = f"""<!doctype html>
 <html lang="en">
