@@ -144,23 +144,33 @@ em { font-style: italic; }
     opacity: 0; transition: opacity 0.3s;
   }
   .js.has-cursor .cursor { opacity: 1; }
+  /* the pointer is a guitar pick; its tip sits on the hotspot */
   .cursor-dot {
-    position: absolute; left: 0; top: 0; width: 6px; height: 6px; margin: -3px 0 0 -3px;
-    border-radius: 50%; background: var(--ivory);
+    position: absolute; left: 0; top: 0; width: 22px; height: 26px; margin: -25px 0 0 -11px;
+    transform-origin: 50% 96%; transform: rotate(-30deg);
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
     transition: transform 0.25s var(--ease), opacity 0.25s;
   }
+  .cursor-dot svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pick-body { fill: var(--red); transition: fill 0.3s; }
+  .pick-line { fill: none; stroke: rgba(239, 228, 207, 0.72); stroke-width: 1.1; transition: stroke 0.3s; }
+  .pick-shine { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.4; stroke-linecap: round; }
   .cursor-ring {
     position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
     border-radius: 50%; border: 1px solid rgba(239, 228, 207, 0.6);
     display: grid; place-items: center;
     transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background 0.35s, border-color 0.35s;
   }
-  .cursor-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ivory); opacity: 0; transition: opacity 0.2s; white-space: nowrap; }
+  .cursor-label { font-size: 11px; letter-spacing: 0.04em; color: var(--ivory); opacity: 0; transition: opacity 0.2s, transform 0.35s var(--ease); white-space: nowrap; }
   .cursor.is-hover .cursor-ring { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: var(--red); border-color: var(--red); }
-  .cursor.is-hover .cursor-label { opacity: 1; }
-  .cursor.is-hover .cursor-dot { transform: scale(0); }
+  .cursor.is-hover .cursor-label { opacity: 1; transform: translateY(15px); }
+  .cursor.is-hover .cursor-dot { transform: rotate(-30deg) scale(0.82); }
+  .cursor.is-hover .pick-body { fill: var(--ivory); }
+  .cursor.is-hover .pick-line { stroke: rgba(201, 36, 27, 0.55); }
   .cursor.is-text .cursor-ring { width: 10px; height: 10px; margin: -5px 0 0 -5px; border-color: transparent; }
   .cursor.is-down .cursor-ring { transform: scale(0.85); }
+  .cursor.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.92); }
+  .cursor.is-hover.is-down .cursor-dot { transform: rotate(-14deg) translateY(2px) scale(0.76); }
   .has-cursor, .has-cursor a, .has-cursor button { cursor: none; }
   .dialog-open .cursor { opacity: 0; }
 }
